@@ -1,0 +1,150 @@
+1) What is an Event?
+An event = something that "happens" in the browser/webpage.
+Examples: click, mouse move, key press, page load, form submit, etc.
+JS can detect these events and react to them.
+
+common event method ...
+    Event	    When it happens
+
+    click	    user clicks an element
+    mouseover	mouse enters an element
+    mouseout	mouse leaves an element
+    keydown	    key is pressed
+    keyup	    key is released
+    submit  	form is submitted
+    load	    page/image finishes loading
+    change	    value of input/select changes
+    focus   	element gets focus
+    blur	    element loses focus
+
+
+2. Types of Events (Categorized)
+
+A. Mouse Events
+
+Event	    Description
+
+click	    Single click on element
+dblclick	Double click
+mousedown	Mouse button pressed down
+mouseup	    Mouse button released
+mousemove	Mouse pointer moves
+mouseover	Mouse enters element area
+mouseout	Mouse leaves element area
+mouseenter	Similar to mouseover, but doesn't bubble
+mouseleave	Similar to mouseout, but doesn't bubble
+
+B. Keyboard Events
+
+Event	Description
+
+keydown	    Key is pressed down
+keyup	    Key is released
+keypress	Key is pressed (deprecated, avoid using)
+
+C. Form Events
+
+Event	Description
+
+submit	Form is submitted
+change	Value of input/select/textarea changes (after losing focus)
+input	Value changes immediately as user types
+focus	Element gets focus
+blur	Element loses focus
+reset	Form is reset
+
+D. Window/Document Events
+
+Event	            Description
+
+load	            Page (or image) fully loaded
+DOMContentLoaded	HTML parsed, DOM ready (before images load)
+resize           	Browser window resized
+scroll  	        Page/element scrolled
+unload	            Page is about to be closed/left
+
+E. Drag Events
+
+Event	    Description
+
+dragstart	Dragging starts
+drag	    Element is being dragged
+dragend	    Dragging ends
+drop	    Dragged item dropped
+
+3) Ways to Handle Events (3 methods)  
+    Method 1: Inline HTML (not recommended)
+        ex : <button onclick="alert('Hello')">Click Me</button>
+    Mixes HTML + JS → bad practice.
+
+
+    Method 2: Using DOM property
+        ex : let btn = document.getElementById("myBtn");
+             btn.onclick = function() {
+              alert("Button Clicked!");
+             };
+
+        Note : Better than inline, but only 1 event handler can be attached per event (new one overwrites old one).
+
+    Method 3: addEventListener() —  Best Method
+        javascript ex :
+            btn.addEventListener("click", function() {
+              alert("Button Clicked!");
+            });
+           
+        Note :  -> Can attach multiple listeners to same event.
+                -> Cleaner separation of HTML & JS.
+
+
+4. addEventListener() – Full Syntax & Explanation
+Syntax : 
+    element.addEventListener(eventType, handlerFunction, useCapture);
+
+Parameter	    Type	            Description
+eventType	    String	            Name of event without "on" prefix (e.g. "click", not "onclick")
+handlerFunction	Function	        Function to execute when event occurs (can be named or anonymous)
+useCapture	    Boolean (optional)	true → capturing phase, false (default) → bubbling phase
+
+
+Ex : Using Named Function (Better Practice)
+
+    function handleClick() {
+      console.log("Button was clicked!");
+    }
+
+    btn.addEventListener("click", handleClick);
+
+Note : Named functions are reusable and required if you want to remove the listener later.
+
+
+
+Ex : Using Arrow Function
+
+    btn.addEventListener("click", () => {
+      console.log("Clicked using arrow function");
+    });
+
+
+5. removeEventListener() – Detailed
+
+
+Syntax : 
+    element.removeEventListener(eventType, handlerFunction, useCapture);
+
+Important Rule:
+    You cannot remove an anonymous function — the function reference must be the same as the one used in addEventListener.
+
+Ex : javascript
+// ❌ WRONG - won't work
+btn.addEventListener("click", function() { console.log("Hi"); });
+btn.removeEventListener("click", function() { console.log("Hi"); }); 
+// This is a DIFFERENT function reference, so it won't remove anything
+
+// ✅ CORRECT
+function greet() { console.log("Hi"); }
+btn.addEventListener("click", greet);
+btn.removeEventListener("click", greet); // Works!
+
+Use case: Removing listener after one-time use, or when component/element is destroyed (avoids memory leaks).
+
+
